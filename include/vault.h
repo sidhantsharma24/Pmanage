@@ -35,8 +35,9 @@ typedef struct  {
 typedef struct {
     Entry *entries; // pointer to dynamically allocated array of entries
     int count; // number of entries currently in the vault
-    int capacity; // dynamic capacity for future expansion. This is capacity of the entries array. For now, it's fixed at 100.
+    int capacity; // dynamic capacity for future expansion. This is capacity of the entries array. For now, it's fixed at 8.
 } Vault;    
 
-void vault_init(Vault *vault);
+int vault_init(Vault *vault);
+int vault_add(Vault *vault, const Entry *entry);
 #endif // VAULT_H
