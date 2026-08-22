@@ -6,18 +6,19 @@
 #define MAX_NOTES 1024
 
 /**
- * Field    Purpose     Example
+ * Field                Example
  * 
- * id      Unique identifier for the entry   "1a3f90.."
- * title   Title of the entry              "Google"
- * username Username for the entry        "john_doe"
- * password Password for the entry        "s3cr3t!"
- * url     URL for the entry               "https://google.com"
- * notes  Additional notes for the entry  "This is my Google account"
- * category Category of the entry           "Social Media"
- * created_at Timestamp when the entry was created  "2023-10-01 12:34:56"
- * modified_at Timestamp when the entry was last modified  "2023-10-02
+ * id                   "1a3f90.."
+ * title                "Google"
+ * username             "john_doe"
+ * password             "s3cr3t!"
+ * url                  "https://google.com"
+ * notes                "This is my Google account"
+ * category             "Social Media"
+ * created_at           "2023-10-01 12:34:56"
+ * modified_at          "2023-10-02
  */
+
 typedef struct  {
     char id[33]; // 32 hex characters + null terminator. 128 bits = 16 bytes = 32 hex characters  
     char title[MAX_FIELD];
@@ -34,10 +35,11 @@ typedef struct  {
 
 typedef struct {
     Entry *entries; // pointer to dynamically allocated array of entries
-    int count; // number of entries currently in the vault
-    int capacity; // dynamic capacity for future expansion. This is capacity of the entries array. For now, it's fixed at 8.
-} Vault;    
+    int count; // number of entries/items currently in the vault.
+    int capacity; // Capacity of the vault.
+} Vault; // This exists at the memory address 0x7ffee3b5c8a0 (example)    
 
 int vault_init(Vault *vault);
 int vault_add(Vault *vault, const Entry *entry);
+const Entry *vault_read(const Vault *vault, size_t index);
 #endif // VAULT_H
