@@ -35,11 +35,12 @@ typedef struct  {
 
 typedef struct {
     Entry *entries; // pointer to dynamically allocated array of entries
-    int count; // number of entries/items currently in the vault.
-    int capacity; // Capacity of the vault.
+    size_t count; // number of entries/items currently in the vault.
+    size_t capacity; // Capacity of the vault.
 } Vault; // This exists at the memory address 0x7ffee3b5c8a0 (example)    
 
 int vault_init(Vault *vault);
 int vault_add(Vault *vault, const Entry *entry);
 const Entry *vault_read(const Vault *vault, size_t index);
+void vault_free(Vault *vault);
 #endif // VAULT_H

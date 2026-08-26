@@ -1,7 +1,8 @@
 #include "vault.h"
 #include <stdlib.h>
 
-int vault_init (Vault *vault) //receive the vault structure to be initialized.
+//receive the vault structure to be initialized.
+int vault_init (Vault *vault) 
 {
     vault->entries = calloc(8, sizeof(Entry)); // allocate memory for 8 entries
 
@@ -17,6 +18,7 @@ int vault_init (Vault *vault) //receive the vault structure to be initialized.
     
 }
 
+// 
 int vault_add(
     Vault *vault, // 1. receive the vault.
     const Entry *entry // 2. receive the entry to be added to the vault. const because we don't want to modify the entry being added.
@@ -60,4 +62,12 @@ const Entry *vault_read(const Vault *vault, size_t index)
     }
     
     return NULL;
+}
+
+void vault_free(Vault *vault)
+{
+    free(vault->entries);
+    vault->entries = NULL;
+    vault->count = 0;
+    vault->capacity = 0;
 }

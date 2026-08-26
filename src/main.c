@@ -10,6 +10,9 @@
 
 #include "vault.h"
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
 
 int main(void) {
 
@@ -26,21 +29,28 @@ int main(void) {
         return 1;
     }
 
-    printf("Vault initialized with capacity: %d\n", vault.capacity); // should print 8
-
+    //debug
+    printf("Vault initialized with capacity: %zu\n", vault.capacity); // should print 8 and %zu is format specifier for size_t variables
+    printf("Entry added. Vault count: %zu\n", vault.count);
     //Initialize an Entry structure
     Entry entry;
+    strcpy(entry.title, "Google");
+    strcpy(entry.username, "johndoe23");
+    strcpy(entry.password, "password123");
+    
     if (vault_add(&vault, &entry) != 0) // same pointer logic as vault_init.
     {
         fprintf(stderr, "Failed to add entry to vault\n");
+        vault_free(&vault);
         return 1;
     }
 
-    printf("Entry added. Vault count: %d\n", vault.count); // should print 1
+    printf("Entry added. Vault count: %zu\n", vault.count); // should print 1
 
     // Read the entry from vault
     size_t index = 0; // will be user defined.
     const Entry *read_entry = vault_read(&vault, index);
+
     
     if (read_entry == NULL)
     {
@@ -49,8 +59,25 @@ int main(void) {
     }
 
     //debug
-    //printf("Read entry: %s\n", read_entry->title); // should print "Google" when populated
-    //printf("Read entry: %s\n", read_entry->username); // should print "john_doe" when populated
-    //printf("Read entry: %s\n", read_entry->password); // should print "s3cr3t!" when populated
+    printf("Read entry title: %s\n", read_entry->title); // should print "Google" when populated
+    printf("Read entry username: %s\n", read_entry->username); // should print "johndoe23" when populated
+    printf("Read entry password: %s\n", read_entry->password); // should print "password123" when populated
+
+    //test 9 entries
+    for(size_t i = 0 ; i < 9 ; i++)
+    {
+        if ( vault_add(&vault, &entry) != 0)
+        {
+            fprintf(stderr, "Failed to add entry\n");
+            vault_free(&vault);
+            return -1;
+        }
+        printf("After add %zu: count = %zu, capacity = %zu\n", i+1, vault.count, vault.capacity);
+    }
+    
+    printf("Entry added. Vault count: %zu\n", vault.capacity);
+    read_entry = vault_read(&vault, 9);
+    printf("Entry 9 title: %s\n", read_entry->title);
+    vault_free(&vault);
     return 0;
 }
