@@ -39,8 +39,10 @@ typedef struct {
     size_t capacity; // Capacity of the vault.
 } Vault; // This exists at the memory address 0x7ffee3b5c8a0 (example)    
 
-int vault_init(Vault *vault);
-int vault_add(Vault *vault, const Entry *entry);
-const Entry *vault_read(const Vault *vault, size_t index);
-void vault_free(Vault *vault);
+int     vault_init(Vault *vault);
+int     vault_add(Vault *vault, const Entry *entry);
+const   Entry *vault_read(const Vault *vault, size_t index);
+void    vault_free(Vault *vault);
+int     vault_save(const Vault *vault, const char *filename);
+int     vault_load(Vault *vault, const char *filename);
 #endif // VAULT_H
